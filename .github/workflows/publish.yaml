@@ -24,38 +24,6 @@ jobs:
           name: ${{ github.event.repository.name }}.wheel
           path: dist/
 
-  upload-github:
-    needs: [build-wheel]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v7
-        with:
-          name: ${{ github.event.repository.name }}.wheel
-          path: dist/
-      - name: Generate app token
-        uses: actions/create-github-app-token@v3
-        id: app-token
-        with:
-          client-id: ${{ secrets.BOT_APP_ID }}
-          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
-      - name: Process module name and version number
-        id: process_names
-        run: |
-          module_name=$(echo "${GITHUB_REPOSITORY##*/}" | sed 's/-/_/g')
-          version_number=$(echo "${GITHUB_REF##*/}" | sed 's/^v//')
-          echo "module_name=$module_name" >> $GITHUB_ENV
-          echo "version_number=$version_number" >> $GITHUB_ENV
-      - name: Upload package to Github
-        uses: actions/upload-release-asset@v1.0.2
-        env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-        with:
-          upload_url: ${{ github.event.release.upload_url }}
-          asset_path: dist/${{ env.module_name }}-${{ env.version_number }}-py3-none-any.whl
-          asset_name: ${{ env.module_name }}-${{ env.version_number }}-py3-none-any.whl
-          asset_content_type: application/zip
-
   upload-pypi:
     needs: [build-wheel]
     runs-on: ubuntu-latest

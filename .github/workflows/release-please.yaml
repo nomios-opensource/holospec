@@ -20,5 +20,23 @@ jobs:
           client-id: ${{ secrets.BOT_APP_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
       - uses: googleapis/release-please-action@v5
+        id: release
         with:
           token: ${{ steps.app-token.outputs.token }}
+      # Releases are immutable once published, so the wheel must be attached
+      # to the draft release before it is published.
+      - uses: actions/checkout@v6
+        if: ${{ steps.release.outputs.release_created }}
+      - uses: astral-sh/setup-uv@v7
+        if: ${{ steps.release.outputs.release_created }}
+      - name: Build wheel
+        if: ${{ steps.release.outputs.release_created }}
+        run: uv build --wheel
+      - name: Attach wheel and publish release
+        if: ${{ steps.release.outputs.release_created }}
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: |
+          gh release upload "$TAG" dist/*.whl --repo "$GITHUB_REPOSITORY"
+          gh release edit "$TAG" --draft=false --repo "$GITHUB_REPOSITORY"
