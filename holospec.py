@@ -300,7 +300,7 @@ def _prompt_schema_choice(root: t.Optional[Path]) -> str:
         source = "local" if name in local else "upstream"
         click.echo(f"  {i}. {name} ({source})")
 
-    selection = t.cast(int, click.prompt("Enter a number", type=click.IntRange(1, len(choices)), default=1))
+    selection = click.prompt("Enter a number", type=click.IntRange(1, len(choices)), default=1)
     return choices[selection - 1]
 
 
