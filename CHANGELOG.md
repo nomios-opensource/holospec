@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1](https://github.com/nomios-opensource/holospec/compare/v0.2.0...v0.2.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* solve casting issue ([40bc37e](https://github.com/nomios-opensource/holospec/commit/40bc37e9ece3311a810913133786a8b6f53f7b2a))
+* update dependencies ([c470440](https://github.com/nomios-opensource/holospec/commit/c470440f783f3d4560e6a38a60906f04abb10c3f))
+
 ## [0.2.0](https://github.com/nomios-opensource/holospec/compare/v0.1.1...v0.2.0) (2026-09-30)
 
 
