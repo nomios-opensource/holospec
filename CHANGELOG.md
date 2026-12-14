@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/nomios-opensource/holospec/compare/v0.2.1...v0.2.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* make sure gh build runs after the pypi upload ([d3b3270](https://github.com/nomios-opensource/holospec/commit/d3b32701ee43f6701cca6e571b55729be1eddb9a))
+
 ## [0.2.1](https://github.com/nomios-opensource/holospec/compare/v0.2.0...v0.2.1) (2026-12-14)
 
 
